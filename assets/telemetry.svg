@@ -24,7 +24,7 @@
 <text x="1128" y="66" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="14" fill="#A4A9D1">public activity on GitHub · refreshed every hour</text>
 <circle cx="200" cy="216" r="76" fill="url(#td)"/>
 <circle cx="200" cy="216" r="90" fill="none" stroke="#2A2F5C" stroke-width="10"/>
-<circle class="arc" cx="200" cy="216" r="90" fill="none" stroke="url(#ta)" stroke-width="10" stroke-linecap="round" stroke-dasharray="277.71 565.49" transform="rotate(-90 200 216)"/>
+<circle class="arc" cx="200" cy="216" r="90" fill="none" stroke="url(#ta)" stroke-width="10" stroke-linecap="round" stroke-dasharray="279 565.49" transform="rotate(-90 200 216)"/>
 <g style="transform-origin:200px 216px;animation:spin 18s linear infinite"><circle cx="200" cy="104" r="6" fill="#EEF0FF"/></g>
 <text x="200" y="234" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="74" font-weight="700" fill="#EEF0FF">B</text>
 <text x="200" y="264" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="14" letter-spacing="3" fill="#A4A9D1">GRADE</text>
