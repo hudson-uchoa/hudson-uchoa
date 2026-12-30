@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" role="img">
+<title>How I build. I like software that survives real life: offline-first, safe to retry, tested before it is written. Lately I build spec-first with AI agents. I decide what the product should do; one agent writes and reviews the spec, another implements it test-first, and every review is public in the repository.</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
+  .node { transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite }
+  .flow { stroke-dasharray: 2 9; animation: flow 1.6s linear infinite }
+  .glow { animation: breathe 3.8s ease-in-out infinite }
+</style>
+<defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A45"/><stop offset="1" stop-color="#090B1A"/></linearGradient>
+<clipPath id="kc"><rect width="480" height="336" rx="24"/></clipPath><radialGradient id="kn0"><stop offset="0" stop-color="#A99BFF" stop-opacity="0.2"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient><radialGradient id="kn1"><stop offset="0" stop-color="#4B3BB8" stop-opacity="0.22"/><stop offset="1" stop-color="#4B3BB8" stop-opacity="0"/></radialGradient>
+<radialGradient id="nw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
+<radialGradient id="na"><stop offset="0.955" stop-color="#A99BFF" stop-opacity="0.5"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#kc)"><rect width="480" height="336" fill="url(#kg)"/><circle cx="400" cy="70" r="230" fill="url(#kn0)"/><circle cx="40" cy="366" r="270" fill="url(#kn1)"/>
+<circle class="t1" style="animation-delay:-0.41s" cx="137.1" cy="2.47" r="0.77" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.25s" cx="420.2" cy="42.5" r="1.38" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.25s" cx="350.01" cy="20.09" r="0.62" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.49s" cx="243.03" cy="55.27" r="1.23" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.43s" cx="426.27" cy="7.27" r="1.31" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.15s" cx="327.34" cy="39.94" r="1.17" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.92s" cx="73.98" cy="80.92" r="1.23" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.24s" cx="175.5" cy="87.93" r="0.9" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.68s" cx="365.75" cy="7.14" r="1.28" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.26s" cx="30.69" cy="97.5" r="0.64" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-3.8s" cx="224.38" cy="81.71" r="0.69" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-1.94s" cx="0.09" cy="16.83" r="0.63" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.29s" cx="123.83" cy="30.26" r="1.36" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.29s" cx="136.8" cy="72.89" r="1.24" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.97s" cx="48.34" cy="73.88" r="0.71" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-1.25s" cx="363.66" cy="38.92" r="1.03" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.84s" cx="203.45" cy="14.12" r="1.08" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.89s" cx="449.69" cy="70.12" r="0.63" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.01s" cx="0.9" cy="30.41" r="0.91" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.52s" cx="476.85" cy="3.82" r="1.25" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-0.86s" cx="431.92" cy="82.42" r="0.69" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.33s" cx="378.19" cy="61.44" r="1.15" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.37s" cx="293.1" cy="20.32" r="1.37" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.47s" cx="469.21" cy="11.88" r="1.27" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.58s" cx="20.07" cy="73.59" r="1.23" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.87s" cx="219.56" cy="73.15" r="1.26" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-4.92s" cx="417.87" cy="19.48" r="0.97" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.9s" cx="413.63" cy="33.77" r="0.66" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.9s" cx="174.32" cy="89.61" r="0.61" fill="#FFFFFF"/>
+<text x="452" y="86" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="64" font-weight="700" fill="#A99BFF" fill-opacity="0.17">03</text>
+
+<text x="28" y="58" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" letter-spacing="2.2" fill="#A99BFF">LOG 03</text>
+<text x="27" y="112" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#EEF0FF">How I build</text>
+<text x="28" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">I like software that survives real life:</text>
+<text x="28" y="171" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">offline-first, safe to retry, tested before it is</text>
+<text x="28" y="196" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">written.</text>
+<text x="28" y="231" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">Lately I build spec-first with AI agents. I decide</text>
+<text x="28" y="256" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">what the product should do; one agent writes and</text>
+<text x="28" y="281" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">reviews the spec, another implements it test-first,</text>
+<text x="28" y="306" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">and every review is public in the repository.</text>
+
+</g><rect x="0.5" y="0.5" width="479" height="335" rx="24" fill="none" stroke="#2A2F5C"/>
+</svg>

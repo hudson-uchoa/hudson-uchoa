@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" role="img">
+<title>The studio. Insurge is the software studio I am helping get off the ground: custom systems, integrations, mobile apps and AI agents for businesses that have outgrown off-the-shelf software.</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
+  .node { transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite }
+  .flow { stroke-dasharray: 2 9; animation: flow 1.6s linear infinite }
+  .glow { animation: breathe 3.8s ease-in-out infinite }
+</style>
+<defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A45"/><stop offset="1" stop-color="#090B1A"/></linearGradient>
+<clipPath id="kc"><rect width="480" height="336" rx="24"/></clipPath><radialGradient id="kn0"><stop offset="0" stop-color="#7224FB" stop-opacity="0.2"/><stop offset="1" stop-color="#7224FB" stop-opacity="0"/></radialGradient><radialGradient id="kn1"><stop offset="0" stop-color="#4B3BB8" stop-opacity="0.22"/><stop offset="1" stop-color="#4B3BB8" stop-opacity="0"/></radialGradient><radialGradient id="br"><stop offset="0.5" stop-color="#4B0FCE" stop-opacity="0"/><stop offset="0.66" stop-color="#D075EF"/><stop offset="1" stop-color="#7224FB" stop-opacity="0"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4B0FCE"/><stop offset="0.5" stop-color="#7224FB"/><stop offset="1" stop-color="#B895FF"/></linearGradient>
+<radialGradient id="nw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
+<radialGradient id="na"><stop offset="0.955" stop-color="#A99BFF" stop-opacity="0.5"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#kc)"><rect width="480" height="336" fill="url(#kg)"/><circle cx="400" cy="70" r="230" fill="url(#kn0)"/><circle cx="40" cy="366" r="270" fill="url(#kn1)"/>
+<circle class="t1" style="animation-delay:-5.02s" cx="245.36" cy="12.27" r="0.73" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-3.57s" cx="153.07" cy="82.47" r="0.76" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-4.77s" cx="209.83" cy="88.45" r="1.11" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.82s" cx="288.37" cy="92.52" r="0.77" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.48s" cx="369.57" cy="86.25" r="1.15" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.63s" cx="391.25" cy="81.63" r="0.85" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.83s" cx="421.2" cy="39.53" r="0.75" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.2s" cx="470.77" cy="60.12" r="1.12" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.93s" cx="162.24" cy="9.43" r="1.08" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.32s" cx="48.97" cy="85.63" r="1.08" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.62s" cx="383.6" cy="82.94" r="1.16" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.38s" cx="149.29" cy="95.42" r="0.7" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.64s" cx="142.1" cy="85.13" r="0.8" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-0.27s" cx="374.96" cy="73.13" r="0.78" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.81s" cx="324.51" cy="49.92" r="0.64" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.92s" cx="216.63" cy="49.35" r="1.31" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.04s" cx="162.89" cy="17.86" r="1.04" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.23s" cx="333.15" cy="51.26" r="0.63" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.74s" cx="97.36" cy="86.71" r="1.26" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.42s" cx="386.76" cy="20.81" r="1.11" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.44s" cx="246.08" cy="3.99" r="1.09" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.46s" cx="344.46" cy="5.01" r="1.17" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.58s" cx="364.34" cy="29.94" r="0.75" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.46s" cx="349.87" cy="70.68" r="1.12" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.37s" cx="411.9" cy="32.31" r="0.78" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.48s" cx="264.4" cy="8.3" r="1.38" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-3.34s" cx="470.82" cy="90.17" r="0.63" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.89s" cx="234.29" cy="57.92" r="1.38" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.61s" cx="401.54" cy="25.1" r="0.62" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.54s" cx="28.12" cy="20.29" r="1.29" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-4.16s" cx="214.75" cy="10.7" r="1.14" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.16s" cx="199.7" cy="71.21" r="0.72" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.36s" cx="216.55" cy="9.58" r="1.03" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.14s" cx="102.58" cy="9.29" r="0.71" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.85s" cx="397.16" cy="97.6" r="0.75" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.4s" cx="465.39" cy="27.53" r="1.08" fill="#FFFFFF"/>
+<g transform="translate(352 18) scale(4)"><path d="M3.5 13A9.5 2.3 0 0 1 22.5 13" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+<circle class="glow" cx="13" cy="13" r="7.6" fill="url(#br)"/>
+<circle cx="13" cy="13" r="4.2" fill="#030308"/>
+<path d="M3.5 13A9.5 2.3 0 0 0 22.5 13" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.8" stroke-linecap="round"/></g>
+
+<text x="28" y="58" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" letter-spacing="2.2" fill="#B895FF">INSURGE</text>
+<text x="27" y="112" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#EEF0FF">The studio</text>
+<text x="28" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">Insurge is the software studio I am helping get off</text>
+<text x="28" y="171" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">the ground: custom systems, integrations, mobile</text>
+<text x="28" y="196" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">apps and AI agents for businesses that have outgrown</text>
+<text x="28" y="221" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">off-the-shelf software.</text>
+<rect x="28.5" y="248.5" width="125" height="25" rx="12.5" fill="#0D1024" fill-opacity="0.7" stroke="#2A2F5C"/>
+<text x="91" y="265.5" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" fill="#A4A9D1">custom systems</text>
+<rect x="162.5" y="248.5" width="110" height="25" rx="12.5" fill="#0D1024" fill-opacity="0.7" stroke="#2A2F5C"/>
+<text x="217.5" y="265.5" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" fill="#A4A9D1">integrations</text>
+<rect x="281.5" y="248.5" width="103" height="25" rx="12.5" fill="#0D1024" fill-opacity="0.7" stroke="#2A2F5C"/>
+<text x="333" y="265.5" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" fill="#A4A9D1">mobile apps</text>
+<rect x="28.5" y="282.5" width="87" height="25" rx="12.5" fill="#0D1024" fill-opacity="0.7" stroke="#2A2F5C"/>
+<text x="72" y="299.5" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" fill="#A4A9D1">AI agents</text>
+</g><rect x="0.5" y="0.5" width="479" height="335" rx="24" fill="none" stroke="#7224FB"/>
+</svg>

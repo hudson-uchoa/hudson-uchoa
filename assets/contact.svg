@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 136" width="560" height="136" role="img">
+<title>The quickest way to reach me is LinkedIn. Questions about a repository are welcome in its issues, and a star on anything you found useful keeps the lights on up here.</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+</style>
+<defs><linearGradient id="qg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A45"/><stop offset="1" stop-color="#090B1A"/></linearGradient>
+<clipPath id="qc"><rect width="560" height="136" rx="24"/></clipPath><radialGradient id="qn0"><stop offset="0" stop-color="#4B3BB8" stop-opacity="0.34"/><stop offset="1" stop-color="#4B3BB8" stop-opacity="0"/></radialGradient><radialGradient id="qn1"><stop offset="0" stop-color="#8A2F7A" stop-opacity="0.24"/><stop offset="1" stop-color="#8A2F7A" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#qc)"><rect width="560" height="136" fill="url(#qg)"/><circle cx="70" cy="0" r="230" fill="url(#qn0)"/><circle cx="520" cy="136" r="210" fill="url(#qn1)"/>
+<circle class="t1" style="animation-delay:-0.53s" cx="4.07" cy="129.97" r="1.13" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.43s" cx="162.74" cy="2.64" r="0.98" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.5s" cx="6.64" cy="93.81" r="1.29" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-4.41s" cx="105.92" cy="130.81" r="1.3" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.04s" cx="1.8" cy="76.29" r="1.02" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.41s" cx="364.51" cy="131.38" r="0.89" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.64s" cx="535.75" cy="39.97" r="0.64" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.61s" cx="195.81" cy="121.34" r="1.29" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.5s" cx="27.31" cy="48.45" r="1.17" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.18s" cx="529.53" cy="120.94" r="0.87" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.87s" cx="43.44" cy="121.05" r="0.67" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.95s" cx="202.94" cy="7.47" r="1.01" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.51s" cx="551.69" cy="13.65" r="0.82" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-4.92s" cx="382.7" cy="123.15" r="0.75" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.01s" cx="281.52" cy="128.26" r="1.01" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.34s" cx="529.33" cy="128.23" r="1.01" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.42s" cx="95.54" cy="121.48" r="1" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.22s" cx="549.64" cy="2.23" r="0.95" fill="#FFFFFF"/>
+<g class="t2"><path fill="#FFD27A" d="M526 21Q528.1 25.9 533 28Q528.1 30.1 526 35Q523.9 30.1 519 28Q523.9 25.9 526 21Z"/></g><g class="t3"><path fill="#A99BFF" d="M34 103.5Q35.35 106.65 38.5 108Q35.35 109.35 34 112.5Q32.65 109.35 29.5 108Q32.65 106.65 34 103.5Z"/></g>
+<text x="280" y="48" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF">The quickest way to reach me is LinkedIn. Questions about a</text>
+<text x="280" y="76" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF">repository are welcome in its issues, and a star on anything</text>
+<text x="280" y="104" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF">you found useful keeps the lights on up here.</text>
+</g><rect x="0.5" y="0.5" width="559" height="135" rx="24" fill="none" stroke="#2A2F5C"/>
+</svg>

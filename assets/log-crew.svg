@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" role="img">
+<title>Crew. At home there are four cats and a dog: Aurora, Asteria, Aelin, Andrômeda and Katarina. The space theme was never really a choice.</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
+  .node { transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite }
+  .flow { stroke-dasharray: 2 9; animation: flow 1.6s linear infinite }
+  .glow { animation: breathe 3.8s ease-in-out infinite }
+</style>
+<defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A45"/><stop offset="1" stop-color="#090B1A"/></linearGradient>
+<clipPath id="kc"><rect width="480" height="336" rx="24"/></clipPath><radialGradient id="kn0"><stop offset="0" stop-color="#A99BFF" stop-opacity="0.2"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient><radialGradient id="kn1"><stop offset="0" stop-color="#4B3BB8" stop-opacity="0.22"/><stop offset="1" stop-color="#4B3BB8" stop-opacity="0"/></radialGradient>
+<radialGradient id="nw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
+<radialGradient id="na"><stop offset="0.955" stop-color="#A99BFF" stop-opacity="0.5"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#kc)"><rect width="480" height="336" fill="url(#kg)"/><circle cx="400" cy="70" r="230" fill="url(#kn0)"/><circle cx="40" cy="366" r="270" fill="url(#kn1)"/>
+<circle class="t1" style="animation-delay:-4.9s" cx="312.33" cy="68.15" r="0.87" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.59s" cx="115.83" cy="29.47" r="0.81" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.76s" cx="199.91" cy="19.21" r="1.39" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-4.2s" cx="368.56" cy="7.61" r="1.08" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.7s" cx="172.27" cy="92.71" r="0.98" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.89s" cx="260.36" cy="5.41" r="0.88" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.68s" cx="341.19" cy="96.01" r="0.89" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.65s" cx="85.81" cy="90.5" r="1.3" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.09s" cx="400.21" cy="3.27" r="0.8" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.03s" cx="49.22" cy="21.87" r="0.84" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.23s" cx="121.97" cy="88.74" r="0.92" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-4.82s" cx="411.49" cy="97.01" r="1.15" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.1s" cx="335.86" cy="56.43" r="0.99" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.44s" cx="313.69" cy="83.67" r="1.11" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.33s" cx="389" cy="8.36" r="0.63" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.38s" cx="429.59" cy="50.87" r="0.81" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.14s" cx="326.87" cy="51.02" r="0.92" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.76s" cx="439.99" cy="49.46" r="1.35" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.05s" cx="2.61" cy="73.87" r="0.73" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.32s" cx="476.72" cy="97.61" r="1.06" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.08s" cx="288.91" cy="1.81" r="1.27" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.45s" cx="321.89" cy="60.55" r="1.01" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.45s" cx="455.81" cy="55.43" r="0.87" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.34s" cx="270.67" cy="15.16" r="1.25" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.25s" cx="61.69" cy="95.23" r="1.37" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.04s" cx="438.4" cy="12" r="1.29" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.19s" cx="220.74" cy="73.53" r="1.11" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-2.31s" cx="371.87" cy="57.68" r="1.01" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-1.88s" cx="134.16" cy="81.68" r="0.91" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.02s" cx="174.32" cy="17.78" r="0.96" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.62s" cx="387.32" cy="69.9" r="1.11" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.47s" cx="42.39" cy="1.97" r="0.7" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-5.73s" cx="232.13" cy="72.06" r="1.15" fill="#FFFFFF"/>
+<text x="452" y="86" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="64" font-weight="700" fill="#A99BFF" fill-opacity="0.17">04</text>
+<path d="M64 262L152 244L240 268L328 242L416 264" fill="none" stroke="#A99BFF" stroke-width="1.3" stroke-opacity="0.55" stroke-linejoin="round"/>
+<g class="node" style="animation-delay:0s"><path fill="#FFD27A" d="M64 254Q66.4 259.6 72 262Q66.4 264.4 64 270Q61.6 264.4 56 262Q61.6 259.6 64 254Z"/></g>
+<text x="64" y="289" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#EEF0FF">Aurora</text>
+<g class="node" style="animation-delay:-0.7s"><path fill="#FFD27A" d="M152 236Q154.4 241.6 160 244Q154.4 246.4 152 252Q149.6 246.4 144 244Q149.6 241.6 152 236Z"/></g>
+<text x="152" y="271" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#EEF0FF">Asteria</text>
+<g class="node" style="animation-delay:-1.4s"><path fill="#FFD27A" d="M240 260Q242.4 265.6 248 268Q242.4 270.4 240 276Q237.6 270.4 232 268Q237.6 265.6 240 260Z"/></g>
+<text x="240" y="295" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#EEF0FF">Aelin</text>
+<g class="node" style="animation-delay:-2.1s"><path fill="#FFD27A" d="M328 234Q330.4 239.6 336 242Q330.4 244.4 328 250Q325.6 244.4 320 242Q325.6 239.6 328 234Z"/></g>
+<text x="328" y="269" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#EEF0FF">Andrômeda</text>
+<g class="node" style="animation-delay:-2.8s"><path fill="#FFD27A" d="M416 256Q418.4 261.6 424 264Q418.4 266.4 416 272Q413.6 266.4 408 264Q413.6 261.6 416 256Z"/></g>
+<text x="416" y="291" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#EEF0FF">Katarina</text>
+<text x="28" y="58" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" letter-spacing="2.2" fill="#A99BFF">LOG 04</text>
+<text x="27" y="112" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#EEF0FF">Crew</text>
+<text x="28" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">At home there are four cats and a dog: Aurora,</text>
+<text x="28" y="171" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">Asteria, Aelin, Andrômeda and Katarina. The space</text>
+<text x="28" y="196" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">theme was never really a choice.</text>
+
+</g><rect x="0.5" y="0.5" width="479" height="335" rx="24" fill="none" stroke="#2A2F5C"/>
+</svg>

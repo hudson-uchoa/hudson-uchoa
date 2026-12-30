@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" role="img">
+<title>Trajectory. I got here in 2021 through Resilia's web development course, building my first pages in HTML, CSS and JavaScript. The orbit has widened since: REST APIs in PHP with Laravel and Slim, services in Node.js, bots in Python, and now a React Native app with a FastAPI and PostgreSQL back end.</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
+  .node { transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite }
+  .flow { stroke-dasharray: 2 9; animation: flow 1.6s linear infinite }
+  .glow { animation: breathe 3.8s ease-in-out infinite }
+</style>
+<defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A45"/><stop offset="1" stop-color="#090B1A"/></linearGradient>
+<clipPath id="kc"><rect width="480" height="336" rx="24"/></clipPath><radialGradient id="kn0"><stop offset="0" stop-color="#A99BFF" stop-opacity="0.2"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient><radialGradient id="kn1"><stop offset="0" stop-color="#4B3BB8" stop-opacity="0.22"/><stop offset="1" stop-color="#4B3BB8" stop-opacity="0"/></radialGradient>
+<radialGradient id="nw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
+<radialGradient id="na"><stop offset="0.955" stop-color="#A99BFF" stop-opacity="0.5"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#kc)"><rect width="480" height="336" fill="url(#kg)"/><circle cx="400" cy="70" r="230" fill="url(#kn0)"/><circle cx="40" cy="366" r="270" fill="url(#kn1)"/>
+<circle class="t1" style="animation-delay:-4.71s" cx="424.78" cy="58.35" r="1.27" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.48s" cx="321.3" cy="69.92" r="0.87" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.75s" cx="217.26" cy="25.73" r="0.88" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.35s" cx="385.12" cy="13.03" r="1.25" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.6s" cx="397.87" cy="31.94" r="1.04" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.77s" cx="104.53" cy="25.11" r="0.76" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.89s" cx="350.91" cy="11.04" r="0.89" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.26s" cx="294.22" cy="76.35" r="0.72" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.07s" cx="36.76" cy="85.87" r="1.1" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.07s" cx="229.06" cy="3.05" r="0.89" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.91s" cx="390.81" cy="86.78" r="1.08" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.69s" cx="370.83" cy="40.45" r="1.05" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.19s" cx="296.66" cy="43.56" r="0.91" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-3.42s" cx="183.78" cy="12.8" r="0.99" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.5s" cx="442.67" cy="59.94" r="1.16" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.68s" cx="193.63" cy="12.18" r="1.25" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.41s" cx="409.29" cy="60.62" r="1.02" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-5.59s" cx="262.14" cy="28.89" r="0.9" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.42s" cx="125.8" cy="3" r="1.33" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.34s" cx="147.19" cy="79.05" r="0.79" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-5.73s" cx="149.18" cy="32.05" r="1.37" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-4.52s" cx="416.44" cy="97.11" r="1.26" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.1s" cx="434.25" cy="84.31" r="1.02" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.53s" cx="95.33" cy="91.2" r="1.26" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-4.34s" cx="175.49" cy="82.28" r="0.93" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-3.24s" cx="190.99" cy="96.56" r="0.98" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-2.92s" cx="176.58" cy="20.54" r="0.92" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-0.65s" cx="429.87" cy="84.06" r="1.33" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-3.1s" cx="217.51" cy="90.92" r="0.86" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-0.22s" cx="238.3" cy="7.63" r="0.94" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-3.73s" cx="161.91" cy="85.48" r="1.18" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-0.66s" cx="35.19" cy="21.02" r="1.26" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-1.42s" cx="41.87" cy="80.78" r="0.86" fill="#FFFFFF"/><circle class="t1" style="animation-delay:-1.77s" cx="120.07" cy="16.61" r="0.84" fill="#FFFFFF"/><circle class="t3" style="animation-delay:-2.21s" cx="332.31" cy="83.92" r="0.81" fill="#FFFFFF"/><circle class="t2" style="animation-delay:-4.69s" cx="55.11" cy="97.47" r="0.99" fill="#FFFFFF"/>
+<text x="452" y="86" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="64" font-weight="700" fill="#A99BFF" fill-opacity="0.17">02</text>
+
+<text x="28" y="58" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12.5" letter-spacing="2.2" fill="#A99BFF">LOG 02</text>
+<text x="27" y="112" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#EEF0FF">Trajectory</text>
+<text x="28" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">I got here in 2021 through Resilia's web development</text>
+<text x="28" y="171" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">course, building my first pages in HTML, CSS and</text>
+<text x="28" y="196" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">JavaScript.</text>
+<text x="28" y="231" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">The orbit has widened since: REST APIs in PHP with</text>
+<text x="28" y="256" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">Laravel and Slim, services in Node.js, bots in</text>
+<text x="28" y="281" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">Python, and now a React Native app with a FastAPI</text>
+<text x="28" y="306" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#EEF0FF" fill-opacity="0.86">and PostgreSQL back end.</text>
+
+</g><rect x="0.5" y="0.5" width="479" height="335" rx="24" fill="none" stroke="#2A2F5C"/>
+</svg>

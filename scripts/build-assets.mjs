@@ -92,7 +92,7 @@ function sparkle(x, y, r, fill = C.star) {
 
 // The night panel behind the wide images: a gradient, two nebulae, clipped
 // to rounded corners so it sits well on a light page too.
-function sky(id, width, height, nebulae) {
+function sky(id, width, height, nebulae, edge = C.border) {
   const clouds = nebulae
     .map(([cx, cy, r, color, opacity], i) => `<radialGradient id="${id}n${i}"><stop offset="0" stop-color="${color}" stop-opacity="${opacity}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`)
     .join('');
@@ -103,7 +103,7 @@ function sky(id, width, height, nebulae) {
     defs: `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sky}"/><stop offset="1" stop-color="${C.bg}"/></linearGradient>
 <clipPath id="${id}c"><rect width="${width}" height="${height}" rx="24"/></clipPath>${clouds}`,
     open: `<g clip-path="url(#${id}c)"><rect width="${width}" height="${height}" fill="url(#${id}g)"/>${fills}`,
-    close: `</g><rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="24" fill="none" stroke="${C.border}"/>`,
+    close: `</g><rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="24" fill="none" stroke="${edge}"/>`,
   };
 }
 
@@ -307,16 +307,18 @@ const INSURGE = { violet: '#7224FB', deep: '#4B0FCE', lavender: '#B895FF', glow:
 // The mark that products of the Insurge ecosystem carry, as a chip 26 tall
 // with its corner at (x, y).
 const MARK_WIDTH = 158;
+const HOLE_ARC = (sweep) => `M3.5 13A9.5 2.3 0 0 ${sweep} 22.5 13`;
+// The black hole, 26 across with its centre at (13, 13).
+const HOLE = `<path d="${HOLE_ARC(1)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+<circle class="glow" cx="13" cy="13" r="7.6" fill="url(#br)"/>
+<circle cx="13" cy="13" r="4.2" fill="${INSURGE.void}"/>
+<path d="${HOLE_ARC(0)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.8" stroke-linecap="round"/>`;
 function insurgeMark(x, y) {
-  const arc = (sweep) => `M3.5 13A9.5 2.3 0 0 ${sweep} 22.5 13`;
   return {
     defs: `<radialGradient id="br"><stop offset="0.5" stop-color="${INSURGE.deep}" stop-opacity="0"/><stop offset="0.66" stop-color="${INSURGE.glow}"/><stop offset="1" stop-color="${INSURGE.violet}" stop-opacity="0"/></radialGradient>
 <linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${INSURGE.deep}"/><stop offset="0.5" stop-color="${INSURGE.violet}"/><stop offset="1" stop-color="${INSURGE.lavender}"/></linearGradient>`,
     body: `<g transform="translate(${x} ${y})"><rect x="0.5" y="0.5" width="${MARK_WIDTH - 1}" height="25" rx="12.5" fill="${C.surface}" stroke="${INSURGE.violet}" stroke-width="1.2"/>
-<path d="${arc(1)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-<circle class="glow" cx="13" cy="13" r="7.6" fill="url(#br)"/>
-<circle cx="13" cy="13" r="4.2" fill="${INSURGE.void}"/>
-<path d="${arc(0)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.8" stroke-linecap="round"/>
+${HOLE}
 <text x="29" y="17.5" font-family="${SANS}" font-size="12.5" fill="${C.muted}">powered by <tspan font-weight="700" fill="${C.text}">Insurge</tspan></text></g>`,
   };
 }
@@ -343,6 +345,33 @@ function wrap(text, limit) {
   return lines;
 }
 
+// Chips along the bottom edge of a card: they flow left to right and wrap.
+// A chip is a label, or the Insurge mark when it has none.
+function chipRows(labels, W, H, pad, withMark = false) {
+  const chips = labels.map((label) => ({ label, w: Math.round(label.length * 7.6 + 20) }));
+  if (withMark) chips.push({ w: MARK_WIDTH });
+  const rows = [[]];
+  let used = 0;
+  for (const chip of chips) {
+    if (used > 0 && used + chip.w > W - 2 * pad) {
+      rows.push([]);
+      used = 0;
+    }
+    rows[rows.length - 1].push({ ...chip, x: pad + used });
+    used += chip.w + 8;
+  }
+  const drawn = rows
+    .flatMap((row, i) => {
+      const y = H - pad - 26 - (rows.length - 1 - i) * 34;
+      return row.map((chip) => chip.label
+        ? `<rect x="${chip.x + 0.5}" y="${y + 0.5}" width="${chip.w - 1}" height="25" rx="12.5" fill="${C.surface}" fill-opacity="0.7" stroke="${C.border}"/>
+<text x="${chip.x + chip.w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${MONO}" font-size="12.5" fill="${C.muted}">${esc(chip.label)}</text>`
+        : insurgeMark(chip.x, y).body);
+    })
+    .join('\n');
+  return { drawn, top: H - pad - 26 - (rows.length - 1) * 34 };
+}
+
 // A project as a card: its world in the corner, what it is, and its stack as
 // chips along the bottom. Shown at a fixed width, so two sit side by side on
 // a desktop and they stack, still readable, on a phone.
@@ -362,29 +391,8 @@ function card(file) {
   const lines = wrap(text, 52);
   if (lines.length > 3) throw new Error(`${name}: the description needs ${lines.length} lines, the card holds 3`);
 
-  // Chips flow left to right and wrap; the rows sit on the bottom edge.
-  const chips = stack.map((label) => ({ label, w: Math.round(label.length * 7.6 + 20) }));
-  if (mark) chips.push({ w: MARK_WIDTH });
-  const rows = [[]];
-  let used = 0;
-  for (const chip of chips) {
-    if (used > 0 && used + chip.w > W - 2 * pad) {
-      rows.push([]);
-      used = 0;
-    }
-    rows[rows.length - 1].push({ ...chip, x: pad + used });
-    used += chip.w + 8;
-  }
-  if (rows.length > 2) throw new Error(`${name}: the stack needs ${rows.length} rows, the card holds 2`);
-  const drawn = rows
-    .flatMap((row, i) => {
-      const y = H - pad - 26 - (rows.length - 1 - i) * 34;
-      return row.map((chip) => chip.label
-        ? `<rect x="${chip.x + 0.5}" y="${y + 0.5}" width="${chip.w - 1}" height="25" rx="12.5" fill="${C.surface}" fill-opacity="0.7" stroke="${C.border}"/>
-<text x="${chip.x + chip.w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${MONO}" font-size="12.5" fill="${C.muted}">${esc(chip.label)}</text>`
-        : insurgeMark(chip.x, y).body);
-    })
-    .join('\n');
+  const { drawn, top } = chipRows(stack, W, H, pad, Boolean(mark));
+  if (top < 160 + (lines.length - 1) * 25 + 12) throw new Error(`${name}: the stack runs into the description`);
   const words = lines
     .map((line, i) => `<text x="${pad}" y="${160 + i * 25}" font-family="${SANS}" font-size="17" fill="${C.text}" fill-opacity="0.86">${esc(line)}</text>`)
     .join('\n');
@@ -403,6 +411,120 @@ ${words}
 ${drawn}
 ${panel.close}`;
   return svg(W, H, `${name}, a ${kind}. ${text} Built with ${stack.join(', ')}.`, look ? '' : style, body);
+}
+
+// The prose of the page, as cards in the shape of the project cards: a
+// label, a title, the words, and chips or a drawing in the room left over.
+const NOTE_HEIGHT = 336;
+function note({ label, title, paragraphs, ghost = '', emblem, chips = [], art = '', tint = C.accent, accent = C.accent, edge = C.border }) {
+  const W = 480;
+  const H = NOTE_HEIGHT;
+  const pad = 28;
+  const random = seeded(title.length * 977 + paragraphs[0].length);
+  const panel = sky('k', W, H, [
+    [400, 70, 230, tint, 0.2],
+    [40, H + 30, 270, C.nebulaA, 0.22],
+  ], edge);
+  let y = 121;
+  const words = paragraphs
+    .flatMap((text, p) => {
+      if (p > 0) y += 10;
+      return wrap(text, 52).map((line) => {
+        y += 25;
+        return `<text x="${pad}" y="${y}" font-family="${SANS}" font-size="17" fill="${C.text}" fill-opacity="0.86">${esc(line)}</text>`;
+      });
+    })
+    .join('\n');
+  const row = chips.length > 0 ? chipRows(chips, W, H, pad) : null;
+  const floor = row ? row.top - 12 : H - pad;
+  if (y > floor) throw new Error(`${title}: the words end at ${y}, the card has room down to ${floor}`);
+  const style = `
+  @keyframes pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.28) } }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
+  .node { transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite }
+  .flow { stroke-dasharray: 2 9; animation: flow 1.6s linear infinite }
+  .glow { animation: breathe 3.8s ease-in-out infinite }`;
+  const body = `<defs>${panel.defs}${emblem?.defs ?? ''}
+<radialGradient id="nw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
+<radialGradient id="na"><stop offset="0.955" stop-color="${C.accent}" stop-opacity="0.5"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs>
+${panel.open}
+${stars(random, 130, W, H, { maxR: 1.4, skip: (sx, sy) => sy > 98 || (sx < 200 && sy > 36 && sy < 70) })}
+${ghost ? `<text x="${W - pad}" y="86" text-anchor="end" font-family="${MONO}" font-size="64" font-weight="700" fill="${tint}" fill-opacity="0.17">${esc(ghost)}</text>` : ''}${emblem?.body ?? ''}
+${art}
+<text x="${pad}" y="58" font-family="${MONO}" font-size="12.5" letter-spacing="2.2" fill="${accent}">${esc(label.toUpperCase())}</text>
+<text x="${pad - 1}" y="112" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.text}">${esc(title)}</text>
+${words}
+${row?.drawn ?? ''}
+${panel.close}`;
+  return svg(W, H, `${title}. ${paragraphs.join(' ')}`, style, body);
+}
+
+// Under the origin card: the curve of a planet and a launch leaving it.
+const LAUNCH = `<circle cx="240" cy="${NOTE_HEIGHT + 492}" r="566" fill="url(#na)"/>
+<circle cx="240" cy="${NOTE_HEIGHT + 492}" r="540" fill="url(#nw)"/>
+<path class="flow" d="M176 286Q292 214 400 222" fill="none" stroke="${C.star}" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
+<circle cx="176" cy="286" r="3" fill="${C.star}"/>
+<g class="node">${sparkle(404, 221, 10)}</g>
+<text x="28" y="262" font-family="${MONO}" font-size="12.5" fill="${C.muted}">23.19° S  45.88° W</text>`;
+
+// Under the crew card: the five of them as a constellation.
+const CREW = [['Aurora', 64, 262], ['Asteria', 152, 244], ['Aelin', 240, 268], ['Andrômeda', 328, 242], ['Katarina', 416, 264]];
+const CREW_ART = `<path d="${CREW.map(([, x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join('')}" fill="none" stroke="${C.accent}" stroke-width="1.3" stroke-opacity="0.55" stroke-linejoin="round"/>
+${CREW.map(([name, x, y], i) => `<g class="node" style="animation-delay:${n(-i * 0.7)}s">${sparkle(x, y, 8)}</g>
+<text x="${x}" y="${y + 27}" text-anchor="middle" font-family="${SANS}" font-size="14" fill="${C.text}">${esc(name)}</text>`).join('\n')}`;
+
+const VIOLET = { tint: INSURGE.violet, accent: INSURGE.lavender, edge: INSURGE.violet };
+const NOTES = {
+  'log-origin': { label: 'Log 01', ghost: '01', title: 'Origin', art: LAUNCH, paragraphs: [
+    "I'm Hudson, a full-stack developer from São José dos Campos — Brazil's aerospace city, which may explain the theme.",
+  ] },
+  'log-trajectory': { label: 'Log 02', ghost: '02', title: 'Trajectory', paragraphs: [
+    "I got here in 2021 through Resilia's web development course, building my first pages in HTML, CSS and JavaScript.",
+    'The orbit has widened since: REST APIs in PHP with Laravel and Slim, services in Node.js, bots in Python, and now a React Native app with a FastAPI and PostgreSQL back end.',
+  ] },
+  'log-method': { label: 'Log 03', ghost: '03', title: 'How I build', paragraphs: [
+    'I like software that survives real life: offline-first, safe to retry, tested before it is written.',
+    'Lately I build spec-first with AI agents. I decide what the product should do; one agent writes and reviews the spec, another implements it test-first, and every review is public in the repository.',
+  ] },
+  'log-crew': { label: 'Log 04', ghost: '04', title: 'Crew', art: CREW_ART, paragraphs: [
+    'At home there are four cats and a dog: Aurora, Asteria, Aelin, Andrômeda and Katarina. The space theme was never really a choice.',
+  ] },
+  'insurge-studio': { ...VIOLET, label: 'Insurge', title: 'The studio', chips: ['custom systems', 'integrations', 'mobile apps', 'AI agents'],
+    emblem: { defs: insurgeMark(0, 0).defs, body: `<g transform="translate(352 18) scale(4)">${HOLE}</g>` },
+    paragraphs: [
+      'Insurge is the software studio I am helping get off the ground: custom systems, integrations, mobile apps and AI agents for businesses that have outgrown off-the-shelf software.',
+    ] },
+  'insurge-orbyta': { ...VIOLET, label: 'Orbyta', title: 'The ecosystem',
+    emblem: planet('kp', 404, 70, 28, { seed: 72, light: '#B895FF', dark: '#4B0FCE', band: '#E9DDFF', moons: [[1.6, 0.13, 12, '#EEF0FF', 2], [2.05, 0.09, 20, '#D075EF', 9]], spin: 22 }),
+    paragraphs: [
+      'Its own products live in Orbyta, a system of seven planets around a black hole. Each planet runs one part of an operation, each moon is one of its modules, and all of it is still under construction.',
+      'What joins its ecosystem carries a powered by Insurge mark, starting with Pawlaris: a project of my own that is becoming part of it.',
+    ] },
+};
+
+// A few centred lines on a small night panel: the quote, and how to reach me.
+function plate(lines, quote = false) {
+  const W = 560;
+  const H = 52 + lines.length * 28;
+  const random = seeded(lines[0].length * 53);
+  const panel = sky('q', W, H, [
+    [70, 0, 230, C.nebulaA, 0.34],
+    [520, H, 210, C.nebulaB, 0.24],
+  ]);
+  const words = lines
+    .map((line, i) => `<text x="${W / 2}" y="${48 + i * 28}" text-anchor="middle" font-family="${SANS}" font-size="${quote ? 19 : 17}"${quote ? ' font-style="italic"' : ''} fill="${C.text}">${esc(line)}</text>`)
+    .join('\n');
+  const marks = quote
+    ? `<text x="26" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="84" fill="${C.accent}" fill-opacity="0.5">“</text>`
+    : '';
+  const body = `<defs>${panel.defs}</defs>
+${panel.open}
+${stars(random, 60, W, H, { maxR: 1.4, skip: (x, y) => x > 28 && x < W - 28 && y > 20 && y < H - 16 })}
+${marks}<g class="t2">${sparkle(W - 34, 28, 7)}</g><g class="t3">${sparkle(quote ? W - 58 : 34, quote ? H - 24 : H - 28, 4.5, C.accent)}</g>
+${words}
+${panel.close}`;
+  return svg(W, H, lines.join(' '), '', body);
 }
 
 // The grade is the one the widely used github-readme-stats card gives
@@ -664,6 +786,8 @@ const files = {
   'constellation.svg': constellation(),
   'footer.svg': footer(),
   'telemetry.svg': telemetry(),
+  'quote.svg': plate(['Change starts with you. It starts with me.', 'It starts with all of us.'], true),
+  'contact.svg': plate(wrap('The quickest way to reach me is LinkedIn. Questions about a repository are welcome in its issues, and a star on anything you found useful keeps the lights on up here.', 60)),
   'insurge.svg': insurge(),
   'spectrum.svg': spectrum(),
   'pill-repositories.svg': pill('All repositories'),
@@ -674,6 +798,7 @@ const files = {
 const TITLES = { mission: 'Mission log', insurge: 'Home system: Insurge', stack: 'The stack, as a constellation', telemetry: 'Flight telemetry', projects: 'Projects in orbit', contact: 'Open a channel' };
 for (const [name, label] of Object.entries(TITLES)) files[`title-${name}.svg`] = title(label);
 for (const name of Object.keys(PROJECTS)) files[`card-${name}.svg`] = card(name);
+for (const [name, spec] of Object.entries(NOTES)) files[`${name}.svg`] = note(spec);
 for (const [name, content] of Object.entries(files)) {
   writeFileSync(OUT + name, content);
   console.log(`${String(content.length).padStart(6)} bytes  assets/${name}`);
