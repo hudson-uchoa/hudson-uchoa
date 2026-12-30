@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 64" width="560" height="64" role="img">
+<title>Flight telemetry</title>
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes drift { to { transform: translateX(var(--drift)) } }
+  .t1 { animation: twinkle 3.1s ease-in-out infinite }
+  .t2 { animation: twinkle 4.7s ease-in-out infinite }
+  .t3 { animation: twinkle 6.3s ease-in-out infinite }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important }
+    .cover, .transient { display: none }
+  }
+  @keyframes fly { from { transform: translateX(-140px) } to { transform: translateX(700px) } }
+  .comet { animation: fly 6s linear infinite }
+</style>
+<defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A99BFF" stop-opacity="0"/><stop offset="0.5" stop-color="#A99BFF" stop-opacity="0.9"/><stop offset="1" stop-color="#A99BFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="dt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD27A" stop-opacity="0"/><stop offset="1" stop-color="#FFD27A"/></linearGradient></defs>
+<rect x="0" y="31.25" width="560" height="1.5" fill="url(#dl)"/>
+<g class="comet transient"><rect x="-90" y="30.75" width="90" height="2.5" rx="1.25" fill="url(#dt)"/><circle cx="0" cy="32" r="3.4" fill="#FFD27A"/></g>
+<g class="t1"><path fill="#FFD27A" d="M134.5 24Q136.9 29.6 142.5 32Q136.9 34.4 134.5 40Q132.1 34.4 126.5 32Q132.1 29.6 134.5 24Z"/></g><g class="t2"><path fill="#FFD27A" d="M425.5 24Q427.9 29.6 433.5 32Q427.9 34.4 425.5 40Q423.1 34.4 417.5 32Q423.1 29.6 425.5 24Z"/></g>
+<rect x="156.5" y="9" width="247" height="46" rx="14" fill="#0D1024" stroke="#2A2F5C" stroke-width="1.5"/>
+<text x="280" y="40.5" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#EEF0FF">Flight telemetry</text>
+</svg>

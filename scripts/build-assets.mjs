@@ -134,8 +134,10 @@ function planet(id, cx, cy, r, look) {
   const rx = n(r * 1.78);
   const ry = n(r * 0.42);
   const ringWidth = n(r * 0.13);
-  const back = ring ? `<path d="M${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}" fill="none" stroke="url(#${id}r)" stroke-width="${ringWidth}" opacity="0.55" transform="rotate(${tilt} ${cx} ${cy})"/>` : '';
-  const front = ring ? `<path d="M${cx - rx} ${cy}A${rx} ${ry} 0 0 0 ${cx + rx} ${cy}" fill="none" stroke="url(#${id}r)" stroke-width="${ringWidth}" transform="rotate(${tilt} ${cx} ${cy})"/>` : '';
+  // The wide ring and a thin one outside it; sweep 1 is the half behind the disc.
+  const half = (sweep, scale, width, opacity) => `<path d="M${n(cx - rx * scale)} ${cy}A${n(rx * scale)} ${n(ry * scale)} 0 0 ${sweep} ${n(cx + rx * scale)} ${cy}" fill="none" stroke="url(#${id}r)" stroke-width="${width}" opacity="${opacity}" transform="rotate(${tilt} ${cx} ${cy})"/>`;
+  const back = ring ? half(1, 1, ringWidth, 0.55) + half(1, 1.15, n(r * 0.03), 0.35) : '';
+  const front = ring ? half(0, 1, ringWidth, 1) + half(0, 1.15, n(r * 0.03), 0.7) : '';
   const orbiting = moons
     .map(([distance, size, seconds, color, start]) => `<g style="transform-origin:${cx}px ${cy}px;animation:spin ${seconds}s linear infinite;animation-delay:${-start}s"><circle cx="${n(cx + r * distance)}" cy="${cy}" r="${n(r * size)}" fill="${color}"/></g>`)
     .join('');
@@ -179,14 +181,15 @@ function hero() {
   const meteor = (x, y, delay) => `<g class="shoot transient" style="animation-delay:${delay}s"><line x1="${x - 88}" y1="${y - 51}" x2="${x}" y2="${y}" stroke="url(#hm)" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="${C.star}"/></g>`;
   const body = `<defs>${panel.defs}${world.defs}
 <linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.star}" stop-opacity="0"/><stop offset="1" stop-color="${C.star}"/></linearGradient>
+<linearGradient id="hn" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3B8FF"/></linearGradient>
 <clipPath id="hpill"><rect x="${pill.x}" y="${pill.y}" width="${pill.w}" height="${pill.h}" rx="14"/></clipPath></defs>
 ${panel.open}
-${stars(random, 150, W, H)}
+${stars(random, 150, W, H, { skip: (x, y) => x > 56 && x < 690 && y > 84 && y < 256 })}
 ${meteor(470, 34, 1.5)}${meteor(640, 10, 7.5)}
 ${world.body}
 ${sparkle(1120, 62, 15)}${sparkle(742, 96, 7)}${sparkle(820, 332, 9)}
 <text x="${textX}" y="112" font-family="${MONO}" font-size="19" letter-spacing="3" fill="${C.accent}">HELLO, WORLD. I AM</text>
-<text x="${textX - 3}" y="196" font-family="${SANS}" font-size="78" font-weight="700" fill="${C.text}">${esc(NAME)}</text>
+<text x="${textX - 3}" y="196" font-family="${SANS}" font-size="78" font-weight="700" fill="url(#hn)">${esc(NAME)}</text>
 <text x="${textX}" y="244" font-family="${SANS}" font-size="25" fill="${C.muted}">${esc(TAGLINE)}</text>
 <rect x="${pill.x}" y="${pill.y}" width="${pill.w}" height="${pill.h}" rx="14" fill="${C.surface}" stroke="${C.border}"/>
 <text x="${pill.x + 20}" y="${pill.y + 35}" font-family="${MONO}" font-size="21" fill="${C.aurora}">&gt;</text>
@@ -196,18 +199,26 @@ ${panel.close}`;
   return svg(W, H, `${NAME} — ${TAGLINE}`, style, body);
 }
 
-function divider() {
-  const W = 1200;
-  const H = 34;
+// A section title: the words on a dark plate, so they read on a light page
+// too, with a comet crossing the line behind it. Shown at a fixed width, so
+// the words keep their size on a phone.
+function title(label) {
+  const W = 560;
+  const H = 64;
+  const mid = H / 2;
+  const plate = { w: Math.round(label.length * 12.2 + 52), h: 46 };
+  const left = (W - plate.w) / 2;
   const style = `
-  @keyframes fly { from { transform: translateX(-140px) } to { transform: translateX(1340px) } }
-  .comet { animation: fly 8s linear infinite }`;
+  @keyframes fly { from { transform: translateX(-140px) } to { transform: translateX(${W + 140}px) } }
+  .comet { animation: fly 6s linear infinite }`;
   const body = `<defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.accent}" stop-opacity="0.9"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></linearGradient>
 <linearGradient id="dt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.star}" stop-opacity="0"/><stop offset="1" stop-color="${C.star}"/></linearGradient></defs>
-<rect x="0" y="16.25" width="${W}" height="1.5" fill="url(#dl)"/>
-${sparkle(600, 17, 9)}${sparkle(300, 17, 4, C.accent)}${sparkle(900, 17, 4, C.accent)}
-<g class="comet transient"><rect x="-90" y="15.75" width="90" height="2.5" rx="1.25" fill="url(#dt)"/><circle cx="0" cy="17" r="3.4" fill="${C.star}"/></g>`;
-  return svg(W, H, 'A comet crossing a thin line of light', style, body);
+<rect x="0" y="${mid - 0.75}" width="${W}" height="1.5" fill="url(#dl)"/>
+<g class="comet transient"><rect x="-90" y="${mid - 1.25}" width="90" height="2.5" rx="1.25" fill="url(#dt)"/><circle cx="0" cy="${mid}" r="3.4" fill="${C.star}"/></g>
+<g class="t1">${sparkle(n(left - 22), mid, 8)}</g><g class="t2">${sparkle(n(left + plate.w + 22), mid, 8)}</g>
+<rect x="${left}" y="${mid - plate.h / 2}" width="${plate.w}" height="${plate.h}" rx="14" fill="${C.surface}" stroke="${C.border}" stroke-width="1.5"/>
+<text x="${W / 2}" y="${mid + 8.5}" text-anchor="middle" font-family="${SANS}" font-size="24" font-weight="700" fill="${C.text}">${esc(label)}</text>`;
+  return svg(W, H, label, style, body);
 }
 
 // The stack, drawn as four constellations. Coordinates are relative to each
@@ -261,51 +272,137 @@ const PLANETS = {
   transportadora: { seed: 67, light: '#FFC08F', dark: '#8C3A14', band: '#FFE9D6', ring: '#FFA47A', tilt: -30, spin: 26 },
 };
 
-function planetIcon(name) {
-  const S = 180;
-  const random = seeded(PLANETS[name].seed * 97);
-  const world = planet(`p${PLANETS[name].seed}`, 90, 90, 46, PLANETS[name]);
-  const body = `<defs>${world.defs}</defs>
-${stars(random, 9, S, S, { minR: 0.9, maxR: 1.8, color: C.accent })}
-${world.body}`;
-  return svg(S, S, `A small planet for ${name}`, '', body);
-}
-
 // The Pawlaris app icon: the paw-star mark on its night sky. The geometry is
 // the project's own master, spec/brand/icon.svg in hudson-uchoa/pawlaris.
 const PAW_PAD = 'M256 262C300 262 340 300 366 340C392 380 372 430 326 430C300 430 282 414 256 414C230 414 212 430 186 430C140 430 120 380 146 340C172 300 212 262 256 262Z';
 const PAW_TOES = [[108, 264, 50, -14], [184, 156, 58, -5], [330, 150, 75.4, 5], [404, 264, 50, 14]];
 const PAW_DUST = [[58, 70, 3, 0.7], [452, 96, 2.5, 0.6], [96, 420, 2, 0.5], [430, 400, 3, 0.65], [250, 44, 2, 0.5], [476, 250, 2, 0.45], [36, 250, 2.5, 0.5], [380, 470, 2, 0.4], [150, 480, 2.5, 0.45]];
 
-function pawlarisIcon() {
-  const S = 180;
-  const tile = 124;
-  const corner = 28;
-  const offset = (S - tile) / 2;
+// The icon as a tile of the given size with its corner at (x, y).
+function pawTile(x, y, tile) {
+  const corner = n(tile * 0.226);
   const scale = tile / 512;
-  const random = seeded(1067);
+  const toes = PAW_TOES
+    .map(([tx, ty, r, turn], i) => `<g class="toe" style="animation-delay:${n(-i * 0.95)}s"><g transform="rotate(${turn} ${tx} ${ty})">${sparkle(tx, ty, r)}</g></g>`)
+    .join('');
+  const dust = PAW_DUST
+    .map(([dx, dy, r, opacity], i) => `<circle class="t${1 + (i % 3)}" style="animation-delay:${n(-i * 0.7)}s" cx="${dx}" cy="${dy}" r="${r}" fill="#FFFFFF" fill-opacity="${opacity}"/>`)
+    .join('');
+  return {
+    defs: `<radialGradient id="is" cx="50%" cy="28%" r="85%"><stop offset="0" stop-color="#1B2157"/><stop offset="1" stop-color="${C.bg}"/></radialGradient>
+<linearGradient id="ip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B8FF"/><stop offset="1" stop-color="#7767E6"/></linearGradient>
+<radialGradient id="ig"><stop offset="0" stop-color="${C.star}" stop-opacity="0.5"/><stop offset="1" stop-color="${C.star}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ih"><stop offset="0.62" stop-color="${C.accent}" stop-opacity="0.3"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
+<clipPath id="ic"><rect width="512" height="512" rx="${n(corner / scale)}"/></clipPath>`,
+    body: `<circle cx="${x + tile / 2}" cy="${y + tile / 2}" r="${n(tile * 0.71)}" fill="url(#ih)"/>
+<g transform="translate(${x} ${y}) scale(${n(scale * 1000) / 1000})"><g clip-path="url(#ic)"><rect width="512" height="512" fill="url(#is)"/>${dust}
+<g transform="translate(256 258) scale(0.66) translate(-256 -252)"><circle class="glow" cx="330" cy="150" r="118" fill="url(#ig)"/><path d="${PAW_PAD}" fill="url(#ip)"/>${toes}</g></g></g>
+<rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="${corner}" fill="none" stroke="${C.accent}" stroke-opacity="0.45"/>`,
+  };
+}
+
+// Insurge, as its public site draws it: a violet black hole.
+const INSURGE = { violet: '#7224FB', deep: '#4B0FCE', lavender: '#B895FF', glow: '#D075EF', void: '#030308' };
+
+// The mark that products of the Insurge ecosystem carry, as a chip 26 tall
+// with its corner at (x, y).
+const MARK_WIDTH = 158;
+function insurgeMark(x, y) {
+  const arc = (sweep) => `M3.5 13A9.5 2.3 0 0 ${sweep} 22.5 13`;
+  return {
+    defs: `<radialGradient id="br"><stop offset="0.5" stop-color="${INSURGE.deep}" stop-opacity="0"/><stop offset="0.66" stop-color="${INSURGE.glow}"/><stop offset="1" stop-color="${INSURGE.violet}" stop-opacity="0"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${INSURGE.deep}"/><stop offset="0.5" stop-color="${INSURGE.violet}"/><stop offset="1" stop-color="${INSURGE.lavender}"/></linearGradient>`,
+    body: `<g transform="translate(${x} ${y})"><rect x="0.5" y="0.5" width="${MARK_WIDTH - 1}" height="25" rx="12.5" fill="${C.surface}" stroke="${INSURGE.violet}" stroke-width="1.2"/>
+<path d="${arc(1)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+<circle class="glow" cx="13" cy="13" r="7.6" fill="url(#br)"/>
+<circle cx="13" cy="13" r="4.2" fill="${INSURGE.void}"/>
+<path d="${arc(0)}" transform="rotate(-12 13 13)" fill="none" stroke="url(#bd)" stroke-width="1.8" stroke-linecap="round"/>
+<text x="29" y="17.5" font-family="${SANS}" font-size="12.5" fill="${C.muted}">powered by <tspan font-weight="700" fill="${C.text}">Insurge</tspan></text></g>`,
+  };
+}
+
+// name, kind, what it is, stack. The file name picks the planet; Pawlaris
+// has its own icon instead and carries the Insurge mark.
+const PROJECTS = {
+  pawlaris: ['Pawlaris', 'Mobile app', 'Self-hosted, offline-first pet care for a household: tasks, medication, walks and who did what. Built in the open, spec first.', ['TypeScript', 'React Native', 'Python', 'FastAPI', 'PostgreSQL']],
+  bytewatch: ['ByteWatch', 'Discord bot', 'A Discord bot that tracks coding and study sessions, projects, and how much of the work leaned on AI assistants, with a weekly ranking.', ['Python', 'SQLite', 'Discord']],
+  taskmate: ['TaskMate', 'Web app', 'A to-do app with accounts, full task management and status counters, shipped as a Docker Compose stack.', ['PHP', 'Slim', 'React', 'PostgreSQL', 'Redis', 'Docker']],
+  contacts: ['Multi Contact Management', 'Web app', 'People and their contacts, with authentication, soft deletes, statistics by country and a countries API.', ['PHP', 'Laravel', 'MariaDB', 'Bootstrap']],
+  magic: ['Magic API', 'REST API', 'A JWT-protected REST API for Magic: The Gathering sets and cards, object-oriented and nearly framework-free, with a cached public listing.', ['PHP', 'Slim', 'MySQL']],
+  transportadora: ['API Transportadora', 'REST API', 'A REST API for a freight carrier, built as the closing project of the fourth module at Resilia.', ['JavaScript', 'Node.js', 'Express', 'SQLite']],
+};
+
+// Breaks text into lines of at most `limit` characters, at spaces.
+function wrap(text, limit) {
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const last = lines.length - 1;
+    if (lines[last] && lines[last].length + 1 + word.length > limit) lines.push(word);
+    else lines[last] += (lines[last] ? ' ' : '') + word;
+  }
+  return lines;
+}
+
+// A project as a card: its world in the corner, what it is, and its stack as
+// chips along the bottom. Shown at a fixed width, so two sit side by side on
+// a desktop and they stack, still readable, on a phone.
+function card(file) {
+  const [name, kind, text, stack] = PROJECTS[file];
+  const W = 480;
+  const H = 316;
+  const pad = 28;
+  const look = PLANETS[file];
+  const random = seeded(name.length * 131 + text.length);
+  const panel = sky('k', W, H, [
+    [400, 70, 230, look?.light ?? C.accent, 0.2],
+    [40, 346, 270, C.nebulaA, 0.22],
+  ]);
+  const world = look ? planet('kp', 400, 70, 34, look) : pawTile(366, 36, 68);
+  const mark = look ? null : insurgeMark(0, 0);
+  const lines = wrap(text, 52);
+  if (lines.length > 3) throw new Error(`${name}: the description needs ${lines.length} lines, the card holds 3`);
+
+  // Chips flow left to right and wrap; the rows sit on the bottom edge.
+  const chips = stack.map((label) => ({ label, w: Math.round(label.length * 7.6 + 20) }));
+  if (mark) chips.push({ w: MARK_WIDTH });
+  const rows = [[]];
+  let used = 0;
+  for (const chip of chips) {
+    if (used > 0 && used + chip.w > W - 2 * pad) {
+      rows.push([]);
+      used = 0;
+    }
+    rows[rows.length - 1].push({ ...chip, x: pad + used });
+    used += chip.w + 8;
+  }
+  if (rows.length > 2) throw new Error(`${name}: the stack needs ${rows.length} rows, the card holds 2`);
+  const drawn = rows
+    .flatMap((row, i) => {
+      const y = H - pad - 26 - (rows.length - 1 - i) * 34;
+      return row.map((chip) => chip.label
+        ? `<rect x="${chip.x + 0.5}" y="${y + 0.5}" width="${chip.w - 1}" height="25" rx="12.5" fill="${C.surface}" fill-opacity="0.7" stroke="${C.border}"/>
+<text x="${chip.x + chip.w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${MONO}" font-size="12.5" fill="${C.muted}">${esc(chip.label)}</text>`
+        : insurgeMark(chip.x, y).body);
+    })
+    .join('\n');
+  const words = lines
+    .map((line, i) => `<text x="${pad}" y="${160 + i * 25}" font-family="${SANS}" font-size="17" fill="${C.text}" fill-opacity="0.86">${esc(line)}</text>`)
+    .join('\n');
   const style = `
   @keyframes shine { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.14) } }
   @keyframes breathe { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
   .toe { transform-box: fill-box; transform-origin: center; animation: shine 3.8s ease-in-out infinite }
   .glow { animation: breathe 3.8s ease-in-out infinite }`;
-  const toes = PAW_TOES
-    .map(([x, y, r, turn], i) => `<g class="toe" style="animation-delay:${n(-i * 0.95)}s"><g transform="rotate(${turn} ${x} ${y})">${sparkle(x, y, r)}</g></g>`)
-    .join('');
-  const dust = PAW_DUST
-    .map(([x, y, r, opacity], i) => `<circle class="t${1 + (i % 3)}" style="animation-delay:${n(-i * 0.7)}s" cx="${x}" cy="${y}" r="${r}" fill="#FFFFFF" fill-opacity="${opacity}"/>`)
-    .join('');
-  const body = `<defs><radialGradient id="is" cx="50%" cy="28%" r="85%"><stop offset="0" stop-color="#1B2157"/><stop offset="1" stop-color="${C.bg}"/></radialGradient>
-<linearGradient id="ip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B8FF"/><stop offset="1" stop-color="#7767E6"/></linearGradient>
-<radialGradient id="ig"><stop offset="0" stop-color="${C.star}" stop-opacity="0.5"/><stop offset="1" stop-color="${C.star}" stop-opacity="0"/></radialGradient>
-<radialGradient id="ih"><stop offset="0.62" stop-color="${C.accent}" stop-opacity="0.3"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>
-<clipPath id="ic"><rect width="512" height="512" rx="${n(corner / scale)}"/></clipPath></defs>
-${stars(random, 9, S, S, { minR: 0.9, maxR: 1.8, color: C.accent })}
-<circle cx="${S / 2}" cy="${S / 2}" r="88" fill="url(#ih)"/>
-<g transform="translate(${offset} ${offset}) scale(${scale})"><g clip-path="url(#ic)"><rect width="512" height="512" fill="url(#is)"/>${dust}
-<g transform="translate(256 258) scale(0.66) translate(-256 -252)"><circle class="glow" cx="330" cy="150" r="118" fill="url(#ig)"/><path d="${PAW_PAD}" fill="url(#ip)"/>${toes}</g></g></g>
-<rect x="${offset}" y="${offset}" width="${tile}" height="${tile}" rx="${corner}" fill="none" stroke="${C.accent}" stroke-opacity="0.45"/>`;
-  return svg(S, S, 'The Pawlaris app icon: a paw whose toe pads are four stars', style, body);
+  const body = `<defs>${panel.defs}${world.defs}${mark?.defs ?? ''}</defs>
+${panel.open}
+${stars(random, 130, W, H, { maxR: 1.4, skip: (x, y) => y > 98 || (x < 200 && y > 36 && y < 70) })}
+${world.body}
+<text x="${pad}" y="58" font-family="${MONO}" font-size="12.5" letter-spacing="2.2" fill="${C.accent}">${esc(kind.toUpperCase())}</text>
+<text x="${pad - 1}" y="126" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.text}">${esc(name)}</text>
+${words}
+${drawn}
+${panel.close}`;
+  return svg(W, H, `${name}, a ${kind}. ${text} Built with ${stack.join(', ')}.`, look ? '' : style, body);
 }
 
 // The grade is the one the widely used github-readme-stats card gives
@@ -440,7 +537,6 @@ ${panel.close}`;
 // Insurge and Orbyta, its product system, as the studio's public site
 // describes them: a violet black hole with seven planets in orbit, and one
 // moon per module of each product.
-const INSURGE = { violet: '#7224FB', deep: '#4B0FCE', lavender: '#B895FF', glow: '#D075EF', void: '#030308' };
 const ORBITS = [[170, 70], [260, 108], [345, 150]];
 // name, what it runs, moons, orbit, angle in degrees, light and dark colour
 const ORBYTA = [
@@ -525,28 +621,6 @@ ${panel.close}`;
   return svg(W, H, `Insurge: custom software, against the generic. Orbyta, its product system, drawn as a violet black hole with seven planets in orbit: ${spoken}.`, style, body);
 }
 
-// The mark that products of the Insurge ecosystem carry: a small black hole
-// and the words, in the studio's violet.
-function insurgeBadge() {
-  const W = 204;
-  const H = 40;
-  const x = 24;
-  const y = 20;
-  const arc = (sweep) => `M${x - 15} ${y}A15 3.6 0 0 ${sweep} ${x + 15} ${y}`;
-  const style = `
-  @keyframes swell { 0%, 100% { opacity: 0.7 } 50% { opacity: 1 } }
-  .swell { animation: swell 4s ease-in-out infinite }`;
-  const body = `<defs><radialGradient id="br"><stop offset="0.5" stop-color="${INSURGE.deep}" stop-opacity="0"/><stop offset="0.66" stop-color="${INSURGE.glow}"/><stop offset="1" stop-color="${INSURGE.violet}" stop-opacity="0"/></radialGradient>
-<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${INSURGE.deep}"/><stop offset="0.5" stop-color="${INSURGE.violet}"/><stop offset="1" stop-color="${INSURGE.lavender}"/></linearGradient></defs>
-<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="19.25" fill="${C.surface}" stroke="${INSURGE.violet}" stroke-width="1.5"/>
-<path d="${arc(1)}" transform="rotate(-12 ${x} ${y})" fill="none" stroke="url(#bd)" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
-<circle class="swell" cx="${x}" cy="${y}" r="12" fill="url(#br)"/>
-<circle cx="${x}" cy="${y}" r="6.6" fill="${INSURGE.void}"/>
-<path d="${arc(0)}" transform="rotate(-12 ${x} ${y})" fill="none" stroke="url(#bd)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="48" y="25.5" font-family="${SANS}" font-size="15" fill="${C.muted}">powered by <tspan font-weight="700" fill="${C.text}">Insurge</tspan></text>`;
-  return svg(W, H, 'powered by Insurge', style, body);
-}
-
 function pill(label) {
   const W = Math.round(64 + label.length * 9.6);
   const H = 44;
@@ -574,7 +648,7 @@ function footer() {
 <radialGradient id="fw" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#3A2A9E"/><stop offset="1" stop-color="#151A45"/></radialGradient>
 <radialGradient id="fa" cx="0.5" cy="0.5" r="0.5"><stop offset="0.975" stop-color="${C.accent}" stop-opacity="0.55"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs>
 ${panel.open}
-${stars(random, 90, W, 150)}
+${stars(random, 90, W, 150, { skip: (x, y) => x > 300 && x < 900 && y > 52 && y < 130 })}
 <circle cx="${cx}" cy="${cy}" r="${r + 24}" fill="url(#fa)"/>
 <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fw)"/>
 <g class="satellite transient"><circle cx="${cx}" cy="${cy - r - 34}" r="3.6" fill="${C.star}"/><rect x="${cx - 13}" y="${cy - r - 35.2}" width="26" height="2.4" rx="1.2" fill="${C.star}" opacity="0.55"/></g>
@@ -587,20 +661,19 @@ ${panel.close}`;
 mkdirSync(OUT, { recursive: true });
 const files = {
   'hero.svg': hero(),
-  'divider.svg': divider(),
   'constellation.svg': constellation(),
   'footer.svg': footer(),
   'telemetry.svg': telemetry(),
   'insurge.svg': insurge(),
-  'badge-insurge.svg': insurgeBadge(),
   'spectrum.svg': spectrum(),
-  'icon-pawlaris.svg': pawlarisIcon(),
   'pill-repositories.svg': pill('All repositories'),
   'pill-insurge.svg': pill('Insurge'),
   'pill-linkedin.svg': pill('LinkedIn'),
   'pill-instagram.svg': pill('Instagram'),
 };
-for (const name of Object.keys(PLANETS)) files[`planet-${name}.svg`] = planetIcon(name);
+const TITLES = { mission: 'Mission log', insurge: 'Home system: Insurge', stack: 'The stack, as a constellation', telemetry: 'Flight telemetry', projects: 'Projects in orbit', contact: 'Open a channel' };
+for (const [name, label] of Object.entries(TITLES)) files[`title-${name}.svg`] = title(label);
+for (const name of Object.keys(PROJECTS)) files[`card-${name}.svg`] = card(name);
 for (const [name, content] of Object.entries(files)) {
   writeFileSync(OUT + name, content);
   console.log(`${String(content.length).padStart(6)} bytes  assets/${name}`);
